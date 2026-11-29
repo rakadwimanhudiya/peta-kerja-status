@@ -33,6 +33,13 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .scene canvas{width:100%;height:auto;aspect-ratio:384/216;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .tag{position:absolute;transform:translate(-50%,0);font:600 11px/1 var(--f-body);color:#fff;background:rgba(20,18,40,.82);padding:3px 6px;border-radius:3px;white-space:nowrap;pointer-events:none}
 .zone{position:absolute;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.92);background:rgba(20,18,40,.55);padding:3px 6px;border-radius:3px;pointer-events:none}
+.approve{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:12px;padding:14px 18px}
+.approve[hidden]{display:none!important}
+.approve .num{font-family:var(--f-display);font-size:26px;line-height:1;color:var(--warn);font-variant-numeric:tabular-nums}
+.approve .txt{flex:1;min-width:200px}.approve .txt b{display:block;font-size:16px}.approve .txt span{color:var(--muted);font-size:13px}
+.approve a{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:9px 14px;border-radius:8px;font-size:14px}
+.approve a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.approve.clear{border-color:var(--line);background:var(--panel)}.approve.clear .num{color:var(--ok)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px;margin-top:10px}
 .tree{display:flex;flex-direction:column;align-items:center;gap:0}
 .node{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 14px;text-align:center;min-width:0}
@@ -90,12 +97,14 @@ dl.stats dd{margin:2px 0 0;font-size:20px;font-weight:700;font-variant-numeric:t
 
   <div class="banner" id="banner"><span class="dot" id="dot"></span><div id="bannerText">Memuat status...</div></div>
 
+  <div class="approve" id="approve" hidden role="status"></div>
+
   <section aria-label="Simulasi kantor">
     <div class="scene" id="scene">
       <canvas id="cv" width="384" height="216" role="img" aria-label="Kantor pixel art: karyawan bekerja di meja masing-masing"></canvas>
     </div>
     <div class="legend" id="legend">
-      <span>Mengetik: bekerja normal</span><span>Tanda seru merah: ada masalah</span><span>Ngopi di pantry: mode manual, saldo AI habis</span><span>Tanda tanya: belum ada laporan</span>
+      <span>Tumpukan kertas dan tanda seru di meja Raka: ada yang menunggu persetujuan</span><span>Mengetik: bekerja normal</span><span>Tanda seru merah: ada masalah</span><span>Ngopi di pantry: mode manual, saldo AI habis</span><span>Tanda tanya: belum ada laporan</span>
     </div>
   </section>
 
@@ -146,7 +155,7 @@ var LOUNGE = {cakra:{x:300,y:176}, lapor:{x:318,y:182}, bima:{x:336,y:176}};
 
 var DEMO = (function(){
   var n=Date.now(), h=3600e3;
-  return {updated:new Date(n).toISOString(), karyawan:{
+  return {updated:new Date(n).toISOString(), menunggu:{lowongan:3,testimoni:1,dicek:new Date(n-5*h).toISOString()}, karyawan:{
     jaga:{hasil:'ok',terakhir:new Date(n-5*h).toISOString(),runs_ok:21,runs_gagal:1,runs_manual:0,total:{}},
     arsip:{hasil:'ok',terakhir:new Date(n-60*h).toISOString(),runs_ok:3,runs_gagal:0,runs_manual:0,total:{}},
     cakra:{hasil:'manual',terakhir:new Date(n-30*h).toISOString(),runs_ok:1,runs_gagal:0,runs_manual:1,total:{loker:3}},
@@ -155,7 +164,8 @@ var DEMO = (function(){
   }};
 })();
 
-var data=null, demo=false;
+var data=null, demo=false, PENDING=0;
+var ADMIN_URL='https://petakerjacimahi.netlify.app/admin.html';
 
 /* ---------- util ---------- */
 function el(tag,attrs,kids){var n=document.createElement(tag);for(var k in (attrs||{})){if(k==='class')n.className=attrs[k];else if(k==='text')n.textContent=attrs[k];else n.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){if(c)n.appendChild(typeof c==='string'?document.createTextNode(c):c);});return n;}
@@ -249,7 +259,7 @@ function desk(e,col){
     R(mx+5,my+11,4,2,'#2b2a3a'); R(mx+3,my+13,8,1,'#2b2a3a');
     // papan ketik + kertas
     R(d.x+3,d.y+2,10,3,'#e9e7f2'); R(d.x+3,d.y+2,10,1,'#bdb9d0');
-    if(boss){R(d.x+16,d.y+1,8,5,'#fff');R(d.x+27,d.y+2,5,4,'#e04b4b');}
+    if(boss){var pn=Math.min(PENDING,6);if(pn===0){R(d.x+16,d.y+1,8,5,'#fff');}for(var pi=0;pi<pn;pi++){R(d.x+15,d.y+4-pi*2,11,2,pi%2?'#f6f3e8':'#ffffff');R(d.x+15,d.y+5-pi*2,11,1,'#c9c4b3');}R(d.x+30,d.y+2,5,4,'#e04b4b');}
   }};
 }
 function chair(e){var d=e.desk;R(d.x+4,d.y-8,10,16,'#46405e');R(d.x+5,d.y-7,8,14,'#5a5378');}
@@ -315,7 +325,8 @@ function render(t){
   // ikon status di atas kepala
   EMP.forEach(function(e){
     var a=A[e.id], st=stateOf(e), bx=Math.round(a.x-7), by=Math.round(a.y-(a.seated?30:36)-(Math.floor(t*2)%2));
-    if(st==='gagal'){bubble(ctx,bx,by,14,12,Math.floor(t*3)%2?'#ff6b61':'#ffb3ad');glyph(ctx,'!',bx+4,by+2,'#7a1410',1);}
+    if(e.boss&&PENDING>0){bubble(ctx,bx,by,14,12,Math.floor(t*2)%2?'#ffd166':'#ffe9a8');glyph(ctx,'!',bx+4,by+2,'#5a3a00',1);}
+    else if(st==='gagal'){bubble(ctx,bx,by,14,12,Math.floor(t*3)%2?'#ff6b61':'#ffb3ad');glyph(ctx,'!',bx+4,by+2,'#7a1410',1);}
     else if(st==='belum'||st==='telat'){bubble(ctx,bx,by,14,12,'#fff7c2');glyph(ctx,'?',bx+4,by+2,'#3a3a55',1);}
     else if(st==='manual'&&!a.walk){var k=Math.floor(t*1.5)%3;for(var z=0;z<=k;z++){glyph(ctx,'Z',bx+3+z*3,by+2-z*3,'#ffffff',1);}}
   });
@@ -326,7 +337,7 @@ function render(t){
 var scene=document.getElementById('scene'), TAGS={};
 EMP.forEach(function(e){var t=el('div',{class:'tag',text:e.boss?'Raka (Pemilik)':e.nama});scene.appendChild(t);TAGS[e.id]=t;});
 [['Pimpinan',8,70],['Bidang Lowongan',132,70],['Bidang Promosi',260,70],['Operasional',8,122],['Pantry',260,122]].forEach(function(z){var n=el('div',{class:'zone',text:z[0]});n.style.left=(z[1]/384*100)+'%';n.style.top=(z[2]/216*100)+'%';n.style.transform='translate(4px,4px)';scene.appendChild(n);});
-function updateTags(){EMP.forEach(function(e){var a=A[e.id],t=TAGS[e.id];t.style.left=(a.x/384*100)+'%';t.style.top=((a.y+3)/216*100)+'%';});}
+function updateTags(){EMP.forEach(function(e){var a=A[e.id],t=TAGS[e.id];if(e.boss){var tt='Raka (Pemilik)'+(PENDING>0?' \u00b7 '+PENDING+' menunggu':'');if(t.textContent!==tt)t.textContent=tt;}t.style.left=(a.x/384*100)+'%';t.style.top=((a.y+3)/216*100)+'%';});}
 
 /* ---------- bagan dan kartu ---------- */
 function mini(look,boss){var c=el('canvas',{width:16,height:26});c.style.width='48px';c.style.height='78px';var x=c.getContext('2d');x.imageSmoothingEnabled=false;drawChar(x,8,25,look||{skin:'#d9a077',hair:'#15151d',shirt:'#f4f4f8',pants:'#2b2a3a',acc:'x'},{t:0,seated:false,walk:false,mood:'ok',boss:boss});return c;}
@@ -353,6 +364,7 @@ function buildCards(){
     if(stats.length<3)stats.push(el('div',{},[el('dt',{text:'Gagal / manual'}),el('dd',{text:bad+' / '+man})]));
     var pct=tot?Math.round(ok/tot*100):0;
     var meta=[el('div',{},['Jadwal: ',el('b',{text:e.jadwal})]),el('div',{},['Kerja terakhir: ',el('b',{text:d&&d.terakhir?rel(d.terakhir):'belum ada'})])];
+    if(e.id==='cakra'&&data&&data.menunggu)meta.push(el('div',{},['Menunggu disetujui: ',el('b',{text:data.menunggu.lowongan+' lowongan (semua kiriman)'})]));
     if(e.kind==='dua-pekan')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextTurn()})]));
     box.appendChild(el('article',{class:'card'},[
       el('header',{},[mini(e.look),el('div',{},[el('h3',{text:e.nama}),el('div',{class:'role',text:e.jabatan+' · '+(e.bidang==='Lowongan'?'Bidang Lowongan':e.bidang==='Promosi'?'Bidang Promosi':'Operasional')})])]),
@@ -380,8 +392,23 @@ function setBanner(){
   document.getElementById('note').textContent=demo?'Cara menyambungkan ke status asli: letakkan halaman ini di repo peta-kerja-status (GitHub Pages) bersama berkas status.json yang diisi otomatis oleh para karyawan.':'Sumber: berkas status.json yang ditulis otomatis oleh tiap karyawan setelah menjalankan tugasnya. Isinya hanya hasil, waktu, dan hitungan. Tidak ada kunci atau data pribadi.';
 }
 
+/* ---------- menunggu persetujuan ---------- */
+function renderApprove(){
+  var box=document.getElementById('approve'); box.textContent='';
+  var m=data&&data.menunggu; PENDING=0;
+  if(!m){box.hidden=true;return;}
+  var l=Number(m.lowongan)||0, t=Number(m.testimoni)||0, total=l+t; PENDING=total;
+  box.hidden=false; box.className='approve'+(total?'':' clear');
+  var parts=[]; if(l)parts.push(l+' lowongan'); if(t)parts.push(t+' testimoni');
+  box.appendChild(el('div',{class:'num',text:String(total)}));
+  box.appendChild(el('div',{class:'txt'},[
+    el('b',{text:total?('Menunggu persetujuan Bapak: '+parts.join(' dan ')):'Tidak ada yang menunggu persetujuan'}),
+    el('span',{text:total?('Kiriman dari Cakra dan pengunjung masuk sebagai Pending dan belum tayang. Dicek '+rel(m.dicek)+'.'):('Semua kiriman sudah diputuskan. Dicek '+rel(m.dicek)+'.')})
+  ]));
+  if(total){var a=el('a',{href:ADMIN_URL,target:'_blank',rel:'noopener',text:'Buka panel admin'});box.appendChild(a);}
+}
 /* ---------- muat data ---------- */
-function useData(d,isDemo){data=d;demo=isDemo;setBanner();buildCards();summary();}
+function useData(d,isDemo){data=d;demo=isDemo;setBanner();renderApprove();buildCards();summary();}
 function load(){
   var done=false;
   function fallback(){if(done)return;done=true;useData(JSON.parse(JSON.stringify(DEMO)),true);}
