@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T10:57:12.767Z",
+  "updated": "2026-11-29T13:22:39.387Z",
   "karyawan": {
     "jaga": {
       "runs_ok": 1,
@@ -26,11 +26,20 @@
       "total": {},
       "terakhir": "2026-11-29T04:13:55.209Z",
       "hasil": "manual"
+    },
+    "cakra": {
+      "runs_ok": 1,
+      "runs_gagal": 0,
+      "runs_manual": 0,
+      "total": {},
+      "terakhir": "2026-11-29T13:22:39.387Z",
+      "hasil": "ok",
+      "terakhir_ok": "2026-11-29T13:22:39.387Z"
     }
   },
   "menunggu": {
     "lowongan": 0,
     "testimoni": 0,
-    "dicek": "2026-11-29T10:57:12.767Z"
+    "dicek": "2026-11-29T13:22:39.387Z"
   }
 }
