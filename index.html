@@ -46,8 +46,8 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .node.owner{border-color:var(--accent);border-width:2px;max-width:340px}
 .node small{display:block;color:var(--muted);font-size:12px}
 .stem{width:2px;height:20px;background:var(--line)}
-.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;position:relative;padding-top:20px}
-.branches::before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;height:2px;background:var(--line)}
+.branches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;position:relative;padding-top:20px}
+.branches::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:2px;background:var(--line)}
 .branch{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0}
 .branch::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line)}
 .branch h3{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);text-align:center}
@@ -134,6 +134,9 @@ var reduce = false; try{ reduce = matchMedia('(prefers-reduced-motion: reduce)')
 
 var EMP = [
   {id:'raka', boss:true, nama:'Raka', jabatan:'Pemilik', bidang:'Pimpinan', desk:{x:34,y:76}},
+  {id:'hrd', nama:'Bu Wulan', jabatan:'HRD', bidang:'SDM', tugas:'Memantau kinerja semua pegawai tiap hari, melapor ke Bapak bila ada yang gagal, terlewat, atau tidak aktif, dan menyusun rapor kinerja tiap bulan.', jadwal:'Setiap hari, 16.23 WIB; rapor bulanan tiap tanggal 1', kind:'harian', overdueH:48,
+    look:{skin:'#e8b890',hair:'#3a1f2e',shirt:'#8f2d56',pants:'#2d2b3f',acc:'none'}, desk:{x:84,y:76}, trip:[{x:100,y:112}],
+    stats:[['periksa','Pegawai diperiksa'],['masalah','Kendala ditemukan']]},
   {id:'jaga', nama:'Bang Satria', jabatan:'Penjaga', bidang:'Operasional', tugas:'Memeriksa situs, login, dan database setiap hari, sekaligus menjaga database gratis tidak tertidur.', jadwal:'Setiap hari, 08.17 WIB', kind:'harian', overdueH:48,
     look:{skin:'#e0ac82',hair:'#2a1d16',shirt:'#2f6fb5',pants:'#27374d',acc:'cap'}, desk:{x:24,y:150}, trip:[{x:100,y:196}],
     stats:[['runs','Pemeriksaan']]},
@@ -151,11 +154,12 @@ var EMP = [
     stats:[['bahan','Paket bahan'],['video','Video dibuat']]}
 ];
 var BY = {}; EMP.forEach(function(e){BY[e.id]=e;});
-var LOUNGE = {cakra:{x:300,y:176}, lapor:{x:318,y:182}, bima:{x:336,y:176}};
+var LOUNGE = {hrd:{x:290,y:188}, cakra:{x:300,y:176}, lapor:{x:318,y:182}, bima:{x:336,y:176}};
 
 var DEMO = (function(){
   var n=Date.now(), h=3600e3;
   return {updated:new Date(n).toISOString(), menunggu:{lowongan:3,testimoni:1,dicek:new Date(n-5*h).toISOString()}, karyawan:{
+    hrd:{hasil:'ok',terakhir:new Date(n-2*h).toISOString(),runs_ok:4,runs_gagal:0,runs_manual:0,total:{periksa:18,masalah:1},detail:{tanggal:'2026-12-01',masalah:1,daftar:[{nama:'Bang Satria',v:'sesuai'},{nama:'Pustaka',v:'libur'},{nama:'Cakra',v:'libur'},{nama:'Mbak Lapor',v:'libur'},{nama:'Bima',v:'terlewat'}]}},
     jaga:{hasil:'ok',terakhir:new Date(n-5*h).toISOString(),runs_ok:21,runs_gagal:1,runs_manual:0,total:{}},
     arsip:{hasil:'ok',terakhir:new Date(n-60*h).toISOString(),runs_ok:3,runs_gagal:0,runs_manual:0,total:{}},
     cakra:{hasil:'manual',terakhir:new Date(n-30*h).toISOString(),runs_ok:1,runs_gagal:0,runs_manual:1,total:{loker:3}},
@@ -344,7 +348,7 @@ function updateTags(){EMP.forEach(function(e){var a=A[e.id],t=TAGS[e.id];if(e.bo
 function mini(look,boss){var c=el('canvas',{width:16,height:26});c.style.width='48px';c.style.height='78px';var x=c.getContext('2d');x.imageSmoothingEnabled=false;drawChar(x,8,25,look||{skin:'#d9a077',hair:'#15151d',shirt:'#f4f4f8',pants:'#2b2a3a',acc:'x'},{t:0,seated:false,walk:false,mood:'ok',boss:boss});return c;}
 function buildStatic(){
   var br=document.getElementById('branches'); br.textContent='';
-  [['Operasional',['jaga','arsip']],['Bidang Lowongan',['cakra','lapor']],['Bidang Promosi',['bima']]].forEach(function(b){
+  [['SDM (pemantau kinerja)',['hrd']],['Operasional',['jaga','arsip']],['Bidang Lowongan',['cakra','lapor']],['Bidang Promosi',['bima']]].forEach(function(b){
     var col=el('div',{class:'branch'},[el('h3',{text:b[0]})]);
     b[1].forEach(function(id){var e=BY[id];var c=mini(e.look);c.style.width='32px';c.style.height='52px';
       col.appendChild(el('div',{class:'node staff'},[c,el('div',{},[el('b',{text:e.nama}),el('span',{text:e.jabatan})])]));});
@@ -359,6 +363,7 @@ function buildCards(){
     var ok=d?d.runs_ok||0:0, bad=d?d.runs_gagal||0:0, man=d?d.runs_manual||0:0, tot=ok+bad+man;
     var pillEl;
     if(demo){pillEl=el('button',{class:'pill '+st,type:'button',title:'Contoh: klik untuk mencoba status lain'},[LABEL[st]]);pillEl.addEventListener('click',function(){var cur=st;var nx=DEMO_ORDER[(DEMO_ORDER.indexOf(cur)+1)%DEMO_ORDER.length];demoSet(e.id,nx);});}
+    else if(e.id==='hrd'&&st==='ok'&&d&&d.detail&&d.detail.masalah>0)pillEl=el('span',{class:'pill manual'},['Menemukan '+d.detail.masalah+' kendala pegawai']);
     else pillEl=el('span',{class:'pill '+st},[(d&&d.hasil==='claude'&&st==='ok')?'Bekerja lewat Claude':LABEL[st]]);
     var stats=[]; (e.stats||[]).forEach(function(s){var v=s[0]==='runs'?tot:((d&&d.total&&d.total[s[0]])||0);stats.push(el('div',{},[el('dt',{text:s[1]}),el('dd',{text:String(v)})]));});
     if(stats.length<3)stats.push(el('div',{},[el('dt',{text:'Run berhasil'}),el('dd',{text:String(ok)})]));
@@ -366,10 +371,15 @@ function buildCards(){
     var pct=tot?Math.round(ok/tot*100):0;
     var meta=[el('div',{},['Jadwal: ',el('b',{text:e.jadwal})]),el('div',{},['Kerja terakhir: ',el('b',{text:d&&d.terakhir?rel(d.terakhir):'belum ada'})])];
     if(e.id==='cakra'&&data&&data.menunggu)meta.push(el('div',{},['Menunggu disetujui: ',el('b',{text:data.menunggu.lowongan+' lowongan (semua kiriman)'})]));
+    if(e.id==='hrd'&&d&&d.detail&&d.detail.daftar){
+      var VL={sesuai:'sesuai jadwal',manual:'sesuai (mode manual)',gagal:'GAGAL',terlewat:'TERLEWAT',berjalan:'masih berjalan',libur:'tidak ada jadwal',tidakdiperiksa:'tidak dapat diperiksa'};
+      meta.push(el('div',{},['Pemeriksaan ',el('b',{text:d.detail.tanggal})]));
+      d.detail.daftar.forEach(function(x){meta.push(el('div',{},[x.nama+': ',el('b',{text:VL[x.v]||x.v})]));});
+    }
     if(e.kind==='senin')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextMonday()})]));
     if(e.kind==='dua-pekan')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextTurn()})]));
     box.appendChild(el('article',{class:'card'},[
-      el('header',{},[mini(e.look),el('div',{},[el('h3',{text:e.nama}),el('div',{class:'role',text:e.jabatan+' · '+(e.bidang==='Lowongan'?'Bidang Lowongan':e.bidang==='Promosi'?'Bidang Promosi':'Operasional')})])]),
+      el('header',{},[mini(e.look),el('div',{},[el('h3',{text:e.nama}),el('div',{class:'role',text:e.jabatan+' · '+(e.bidang==='Lowongan'?'Bidang Lowongan':e.bidang==='Promosi'?'Bidang Promosi':e.bidang==='SDM'?'SDM':'Operasional')})])]),
       pillEl,
       el('p',{class:'task',text:e.tugas}),
       el('dl',{class:'stats'},stats),
