@@ -143,9 +143,9 @@ var EMP = [
   {id:'cakra', nama:'Cakra', jabatan:'Kurator Otomatis', bidang:'Lowongan', tugas:'Mencari 3 lowongan terbaik di Bandung Raya (Cimahi dahulu) dan mengajukannya sebagai Pending.', jadwal:'Senin, dua pekan sekali, sekitar 08.00 WIB', kind:'dua-pekan', ai:true,
     look:{skin:'#c98f66',hair:'#16121c',shirt:'#1f9e8f',pants:'#2b3340',acc:'headphones'}, desk:{x:138,y:76}, trip:[{x:178,y:112}],
     stats:[['loker','Loker diajukan']]},
-  {id:'lapor', nama:'Mbak Lapor', jabatan:'Kurator Pelapor', bidang:'Lowongan', tugas:'Mencari 3 lowongan lain dan hanya melaporkannya lewat email, tanpa menyentuh Peta Kerja.', jadwal:'Senin, dua pekan sekali, sekitar 08.30 WIB', kind:'dua-pekan', ai:true,
+  {id:'lapor', nama:'Mbak Lapor', jabatan:'Kurator Pelapor', bidang:'Lowongan', tugas:'Mencari 3 lowongan dengan data paling lengkap lewat Claude dan melaporkan lembar datanya ke Bapak, tanpa menyentuh Peta Kerja.', jadwal:'Setiap Senin, sekitar 08.33 WIB', kind:'senin', overdueH:200, ai:false,
     look:{skin:'#f0c39a',hair:'#1b1b2b',shirt:'#e07a3f',pants:'#3d3558',acc:'headset'}, desk:{x:196,y:76}, trip:[{x:178,y:112}],
-    stats:[['loker','Loker dilaporkan']]},
+    stats:[['claude','Laporan lewat Claude']]},
   {id:'bima', nama:'Bima', jabatan:'Promotor', bidang:'Promosi', tugas:'Menyiapkan caption, naskah, teks WhatsApp, dan video pendek untuk Instagram dan TikTok.', jadwal:'Senin, dua pekan sekali, sekitar 08.15 WIB', kind:'dua-pekan', ai:true,
     look:{skin:'#d9a077',hair:'#2b1a10',shirt:'#8a4fd6',pants:'#2e2d46',acc:'beanie'}, desk:{x:288,y:76}, trip:[{x:340,y:112}],
     stats:[['bahan','Paket bahan'],['video','Video dibuat']]}
@@ -159,7 +159,7 @@ var DEMO = (function(){
     jaga:{hasil:'ok',terakhir:new Date(n-5*h).toISOString(),runs_ok:21,runs_gagal:1,runs_manual:0,total:{}},
     arsip:{hasil:'ok',terakhir:new Date(n-60*h).toISOString(),runs_ok:3,runs_gagal:0,runs_manual:0,total:{}},
     cakra:{hasil:'manual',terakhir:new Date(n-30*h).toISOString(),runs_ok:1,runs_gagal:0,runs_manual:1,total:{loker:3}},
-    lapor:{hasil:'ok',terakhir:new Date(n-29*h).toISOString(),runs_ok:2,runs_gagal:0,runs_manual:0,total:{loker:6}},
+    lapor:{hasil:'claude',terakhir:new Date(n-29*h).toISOString(),runs_ok:2,runs_gagal:0,runs_manual:0,total:{loker:6}},
     bima:{hasil:'gagal',terakhir:new Date(n-28*h).toISOString(),runs_ok:1,runs_gagal:1,runs_manual:0,total:{bahan:1,video:1}}
   }};
 })();
@@ -172,6 +172,7 @@ function el(tag,attrs,kids){var n=document.createElement(tag);for(var k in (attr
 function rel(iso){if(!iso)return 'belum pernah';var s=(Date.now()-new Date(iso).getTime())/1000;if(s<90)return 'baru saja';var m=s/60;if(m<60)return Math.round(m)+' menit lalu';var h=m/60;if(h<48)return Math.round(h)+' jam lalu';return Math.round(h/24)+' hari lalu';}
 var fmt = new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
 function nextTurn(){var d=Math.floor((Date.now()-ANCHOR)/86400000);var k=Math.max(0,Math.ceil(d/14));var t=ANCHOR+k*14*86400000; if(t+4*3600e3<Date.now())t+=14*86400000; return fmt.format(new Date(t));}
+function nextMonday(){var w=new Date(Date.now()+7*3600e3);var dow=w.getUTCDay();var add=(8-dow)%7; if(dow===1&&w.getUTCHours()<10)add=0; if(dow===1&&add===1)add=7; var t=new Date(Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate()+add,0,0,0)-7*3600e3+12*3600e3); return fmt.format(t);}
 function stateOf(e){
   if(e.boss)return 'ok';
   var d=data&&data.karyawan&&data.karyawan[e.id]; if(!d)return 'belum';
@@ -358,13 +359,14 @@ function buildCards(){
     var ok=d?d.runs_ok||0:0, bad=d?d.runs_gagal||0:0, man=d?d.runs_manual||0:0, tot=ok+bad+man;
     var pillEl;
     if(demo){pillEl=el('button',{class:'pill '+st,type:'button',title:'Contoh: klik untuk mencoba status lain'},[LABEL[st]]);pillEl.addEventListener('click',function(){var cur=st;var nx=DEMO_ORDER[(DEMO_ORDER.indexOf(cur)+1)%DEMO_ORDER.length];demoSet(e.id,nx);});}
-    else pillEl=el('span',{class:'pill '+st},[LABEL[st]]);
+    else pillEl=el('span',{class:'pill '+st},[(d&&d.hasil==='claude'&&st==='ok')?'Bekerja lewat Claude':LABEL[st]]);
     var stats=[]; (e.stats||[]).forEach(function(s){var v=s[0]==='runs'?tot:((d&&d.total&&d.total[s[0]])||0);stats.push(el('div',{},[el('dt',{text:s[1]}),el('dd',{text:String(v)})]));});
     if(stats.length<3)stats.push(el('div',{},[el('dt',{text:'Run berhasil'}),el('dd',{text:String(ok)})]));
     if(stats.length<3)stats.push(el('div',{},[el('dt',{text:'Gagal / manual'}),el('dd',{text:bad+' / '+man})]));
     var pct=tot?Math.round(ok/tot*100):0;
     var meta=[el('div',{},['Jadwal: ',el('b',{text:e.jadwal})]),el('div',{},['Kerja terakhir: ',el('b',{text:d&&d.terakhir?rel(d.terakhir):'belum ada'})])];
     if(e.id==='cakra'&&data&&data.menunggu)meta.push(el('div',{},['Menunggu disetujui: ',el('b',{text:data.menunggu.lowongan+' lowongan (semua kiriman)'})]));
+    if(e.kind==='senin')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextMonday()})]));
     if(e.kind==='dua-pekan')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextTurn()})]));
     box.appendChild(el('article',{class:'card'},[
       el('header',{},[mini(e.look),el('div',{},[el('h3',{text:e.nama}),el('div',{class:'role',text:e.jabatan+' · '+(e.bidang==='Lowongan'?'Bidang Lowongan':e.bidang==='Promosi'?'Bidang Promosi':'Operasional')})])]),
