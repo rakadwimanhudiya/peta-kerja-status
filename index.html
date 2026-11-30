@@ -407,6 +407,17 @@ function renderApprove(){
   ]));
   if(total){var a=el('a',{href:ADMIN_URL,target:'_blank',rel:'noopener',text:'Buka panel admin'});box.appendChild(a);}
 }
+/* ---------- jumlah menunggu: tanya langsung ke Supabase (angka saja) ---------- */
+function livePending(){
+  var sb=data&&data.sb; if(!sb||!sb.url||!sb.key||demo)return;
+  var h={'Content-Type':'application/json',apikey:sb.key}; if(String(sb.key).indexOf('eyJ')===0)h.Authorization='Bearer '+sb.key;
+  try{
+    fetch(String(sb.url).replace(/\/+$/,'')+'/rest/v1/rpc/pending_counts',{method:'POST',headers:h,body:'{}',cache:'no-store'})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(j){if(!j||typeof j.lowongan!=='number')throw 0;data.menunggu={lowongan:j.lowongan,testimoni:Number(j.testimoni)||0,dicek:new Date().toISOString()};renderApprove();buildCards();})
+      .catch(function(){});
+  }catch(e){}
+}
 /* ---------- muat data ---------- */
 function useData(d,isDemo){data=d;demo=isDemo;setBanner();renderApprove();buildCards();summary();}
 function load(){
@@ -414,11 +425,13 @@ function load(){
   function fallback(){if(done)return;done=true;useData(JSON.parse(JSON.stringify(DEMO)),true);}
   var tm=setTimeout(fallback,6000);
   try{
-    fetch(STATUS_URL+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(done)return;done=true;clearTimeout(tm);if(!j||!j.karyawan)throw 0;useData(j,false);}).catch(function(){clearTimeout(tm);fallback();});
+    fetch(STATUS_URL+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(done)return;done=true;clearTimeout(tm);if(!j||!j.karyawan)throw 0;useData(j,false);livePending();}).catch(function(){clearTimeout(tm);fallback();});
   }catch(e){clearTimeout(tm);fallback();}
 }
 buildStatic(); useData(JSON.parse(JSON.stringify(DEMO)),true); load();
 setInterval(function(){if(!demo)load();},300000);
+setInterval(livePending,60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)livePending();});
 
 var t0=performance.now();
 function frame(now){var t=(now-t0)/1000,dt=Math.min(.1,(now-LASTT)/1000||0);LASTT=now;step(dt);render(reduce?0:t);requestAnimationFrame(frame);}
