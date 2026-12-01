@@ -30,7 +30,7 @@ h2{font-size:18px;margin:0 0 12px;font-weight:700}
 .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--idle)}
 .dot.live{background:var(--ok)} .dot.demo{background:var(--warn)}
 .scene{position:relative;border:3px solid var(--ink);border-radius:6px;overflow:hidden;background:#222;line-height:0}
-.scene canvas{width:100%;height:auto;aspect-ratio:384/216;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.scene canvas{width:100%;height:auto;aspect-ratio:384/270;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .tag{position:absolute;transform:translate(-50%,0);font:600 11px/1 var(--f-body);color:#fff;background:rgba(20,18,40,.82);padding:3px 6px;border-radius:3px;white-space:nowrap;pointer-events:none}
 .zone{position:absolute;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.92);background:rgba(20,18,40,.55);padding:3px 6px;border-radius:3px;pointer-events:none}
 .approve{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:12px;padding:14px 18px}
@@ -101,10 +101,10 @@ dl.stats dd{margin:2px 0 0;font-size:20px;font-weight:700;font-variant-numeric:t
 
   <section aria-label="Simulasi kantor">
     <div class="scene" id="scene">
-      <canvas id="cv" width="384" height="216" role="img" aria-label="Kantor pixel art: karyawan bekerja di meja masing-masing"></canvas>
+      <canvas id="cv" width="384" height="270" role="img" aria-label="Kantor pixel art: karyawan bekerja di meja masing-masing pada siang hari dan tidur di kamar istirahat pada malam hari"></canvas>
     </div>
     <div class="legend" id="legend">
-      <span>Tumpukan kertas dan tanda seru di meja Raka: ada yang menunggu persetujuan</span><span>Mengetik: bekerja normal</span><span>Tanda seru merah: ada masalah</span><span>Ngopi di pantry: mode manual, saldo AI habis</span><span>Tanda tanya: belum ada laporan</span>
+      <span>Tumpukan kertas dan tanda seru di meja Raka: ada yang menunggu persetujuan</span><span>Mengetik: bekerja normal</span><span>Tanda seru merah: ada masalah</span><span>Ngopi di pantry: mode manual, saldo AI habis</span><span>Tanda tanya: belum ada laporan</span><span>Kamar istirahat: tidur pukul 22.00, bangun dan siap-siap pukul 06.00, mulai bekerja pukul 07.00 WIB</span>
     </div>
   </section>
 
@@ -143,13 +143,13 @@ var EMP = [
   {id:'arsip', nama:'Pustaka', jabatan:'Arsip', bidang:'Operasional', tugas:'Menyalin lowongan dan testimoni yang tayang menjadi cadangan tiap pekan.', jadwal:'Setiap Minggu, 09.43 WIB', kind:'mingguan', overdueH:240,
     look:{skin:'#f0c39a',hair:'#4a2a1c',shirt:'#c0568f',pants:'#4a4a5e',acc:'glasses'}, desk:{x:128,y:156}, trip:[{x:196,y:172}],
     stats:[['runs','Cadangan']]},
-  {id:'cakra', nama:'Cakra', jabatan:'Kurator Otomatis', bidang:'Lowongan', tugas:'Mencari 3 lowongan terbaik di Bandung Raya (Cimahi dahulu) dan mengajukannya sebagai Pending.', jadwal:'Senin, dua pekan sekali, sekitar 08.00 WIB', kind:'dua-pekan', ai:true,
+  {id:'cakra', nama:'Cakra', jabatan:'Kurator Otomatis', bidang:'Lowongan', tugas:'Mencari 3 lowongan terbaik di Bandung Raya (Cimahi dahulu) dan mengajukannya sebagai Pending.', jadwal:'Senin dan Kamis, sekitar 08.03 WIB', kind:'sen-kam', ai:true,
     look:{skin:'#c98f66',hair:'#16121c',shirt:'#1f9e8f',pants:'#2b3340',acc:'headphones'}, desk:{x:138,y:76}, trip:[{x:178,y:112}],
     stats:[['loker','Loker diajukan']]},
-  {id:'lapor', nama:'Mbak Lapor', jabatan:'Kurator Pelapor', bidang:'Lowongan', tugas:'Mencari 3 lowongan dengan data paling lengkap lewat Claude dan melaporkan lembar datanya ke Bapak, tanpa menyentuh Peta Kerja.', jadwal:'Setiap Senin, sekitar 08.33 WIB', kind:'senin', overdueH:200, ai:false,
+  {id:'lapor', nama:'Mbak Lapor', jabatan:'Kurator Pelapor', bidang:'Lowongan', tugas:'Mencari 3 lowongan dengan data paling lengkap lewat Claude dan melaporkan lembar datanya ke Bapak, tanpa menyentuh Peta Kerja.', jadwal:'Senin dan Kamis, sekitar 08.33 WIB', kind:'sen-kam', overdueH:100, ai:false,
     look:{skin:'#f0c39a',hair:'#1b1b2b',shirt:'#e07a3f',pants:'#3d3558',acc:'headset'}, desk:{x:196,y:76}, trip:[{x:178,y:112}],
     stats:[['claude','Laporan lewat Claude']]},
-  {id:'bima', nama:'Bima', jabatan:'Promotor', bidang:'Promosi', tugas:'Menyiapkan caption, naskah, teks WhatsApp, dan video pendek untuk Instagram dan TikTok.', jadwal:'Senin, dua pekan sekali, sekitar 08.15 WIB', kind:'dua-pekan', ai:true,
+  {id:'bima', nama:'Bima', jabatan:'Promotor', bidang:'Promosi', tugas:'Menyiapkan caption, naskah, teks WhatsApp, dan video pendek untuk Instagram dan TikTok.', jadwal:'Saat ada lowongan baru yang Bapak setujui (dicek 4 kali sehari)', kind:'event', ai:true,
     look:{skin:'#d9a077',hair:'#2b1a10',shirt:'#8a4fd6',pants:'#2e2d46',acc:'beanie'}, desk:{x:288,y:76}, trip:[{x:340,y:112}],
     stats:[['bahan','Paket bahan'],['video','Video dibuat']]}
 ];
@@ -177,6 +177,7 @@ function rel(iso){if(!iso)return 'belum pernah';var s=(Date.now()-new Date(iso).
 var fmt = new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
 function nextTurn(){var d=Math.floor((Date.now()-ANCHOR)/86400000);var k=Math.max(0,Math.ceil(d/14));var t=ANCHOR+k*14*86400000; if(t+4*3600e3<Date.now())t+=14*86400000; return fmt.format(new Date(t));}
 function nextMonday(){var w=new Date(Date.now()+7*3600e3);var dow=w.getUTCDay();var add=(8-dow)%7; if(dow===1&&w.getUTCHours()<10)add=0; if(dow===1&&add===1)add=7; var t=new Date(Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate()+add,0,0,0)-7*3600e3+12*3600e3); return fmt.format(t);}
+function nextMonThu(){var now=Date.now();for(var i=0;i<8;i++){var w=new Date(now+7*3600e3+i*86400000);var d=w.getUTCDay();if(d!==1&&d!==4)continue;var t=Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate(),3,0,0);if(t>now)return fmt.format(new Date(t));}return '';}
 function stateOf(e){
   if(e.boss)return 'ok';
   var d=data&&data.karyawan&&data.karyawan[e.id]; if(!d)return 'belum';
@@ -226,7 +227,15 @@ function bubble(c,x,y,w,h,fill){c.fillStyle='#1c1a26';c.fillRect(x-1,y-1,w+2,h+2
 /* ---------- adegan ---------- */
 var cv=document.getElementById('cv'), ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
 function R(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
-function wibHour(){return (new Date().getUTCHours()+7)%24;}
+function wibTime(){
+  var q=null; try{q=new URLSearchParams(location.search).get('jam');}catch(e){}
+  if(q!==null&&q!==''){var v=parseFloat(String(q).replace(',','.'));if(!isNaN(v))return ((v%24)+24)%24;}
+  var d=new Date(); return (d.getUTCHours()+7)%24+d.getUTCMinutes()/60+d.getUTCSeconds()/3600;
+}
+function wibHour(){return Math.floor(wibTime());}
+function asleep(){var t=wibTime();return t>=22||t<6;}
+function prepTime(){var t=wibTime();return t>=6&&t<6.8333;}
+function working(){var t=wibTime();return t>=7&&t<22;}
 function isNight(){var h=wibHour();return h<6||h>=18;}
 
 function drawBackground(t){
@@ -239,7 +248,7 @@ function drawBackground(t){
     else{R(wx+8,26,14,5,'#fff');R(wx+12,23,10,5,'#fff');R(wx+2,36,44,6,'#aee38a');}
     R(wx+23,12,2,30,'#7e8cab'); }
   // jam dinding
-  var d=new Date(), hh=(d.getUTCHours()+7)%12, mm=d.getUTCMinutes();
+  var wt=wibTime(), hh=Math.floor(wt)%12, mm=Math.floor((wt%1)*60);
   R(182,8,20,20,'#2b2a3a'); R(183,9,18,18,'#f6f3e8');
   var ha=(hh+mm/60)/12*Math.PI*2, ma=mm/60*Math.PI*2;
   ctx.strokeStyle='#2b2a3a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(192.5,18.5);ctx.lineTo(192.5+Math.sin(ha)*5,18.5-Math.cos(ha)*5);ctx.stroke();ctx.beginPath();ctx.moveTo(192.5,18.5);ctx.lineTo(192.5+Math.sin(ma)*7,18.5-Math.cos(ma)*7);ctx.stroke();
@@ -258,9 +267,9 @@ function desk(e,col){
     // monitor
     var mx=d.x+w-15, my=d.y-12;
     R(mx,my,14,11,'#2b2a3a'); var scr='#2d3a5a';
-    if(st==='ok')scr=(Math.floor(t*3)%2?'#2fbf6b':'#27a85c'); if(st==='gagal')scr=(Math.floor(t*4)%2?'#e0453d':'#7a1f1b'); if(st==='manual')scr='#20202c'; if(st==='telat')scr='#3a4a7a';
+    if(st==='ok')scr=(Math.floor(t*3)%2?'#2fbf6b':'#27a85c'); if(st==='gagal')scr=(Math.floor(t*4)%2?'#e0453d':'#7a1f1b'); if(st==='manual')scr='#20202c'; if(st==='telat')scr='#3a4a7a'; if(!working())scr='#14141c';
     R(mx+1,my+1,12,9,scr);
-    if(st==='ok'){R(mx+2,my+3,6,1,'#c9ffdc');R(mx+2,my+5,9,1,'#c9ffdc');R(mx+2,my+7,4,1,'#c9ffdc');}
+    if(st==='ok'&&working()){R(mx+2,my+3,6,1,'#c9ffdc');R(mx+2,my+5,9,1,'#c9ffdc');R(mx+2,my+7,4,1,'#c9ffdc');}
     R(mx+5,my+11,4,2,'#2b2a3a'); R(mx+3,my+13,8,1,'#2b2a3a');
     // papan ketik + kertas
     R(d.x+3,d.y+2,10,3,'#e9e7f2'); R(d.x+3,d.y+2,10,1,'#bdb9d0');
@@ -285,42 +294,84 @@ function drawProps(t,st){
   // pintu
   R(232,196,16,18,'#8a5a30');R(234,198,12,14,'#a8723e');R(243,205,2,2,'#f2c230');
 }
+/* kamar istirahat: tidur 22.00-06.00, siap-siap 06.00, kerja 07.00 WIB */
+function drawBedroom(t){
+  R(0,214,384,12,'#b9a9cf'); R(0,224,384,2,'#8d7aa8');
+  R(0,226,384,44,'#b08d68'); for(var gx=0;gx<384;gx+=16)R(gx,226,1,44,'rgba(80,50,20,.18)');
+  R(DX-10,214,20,12,'#8a6d4b'); R(DX-10,214,20,2,'#6d5236');
+  // lemari dan cermin untuk siap-siap
+  R(316,216,26,38,'#7a5a3a'); R(317,217,12,36,'#8f6b45'); R(330,217,11,36,'#8f6b45'); R(327,236,1,4,'#e8c46a'); R(331,236,1,4,'#e8c46a');
+  R(350,218,20,32,'#4a3b66'); R(352,220,16,28,'#bfe3ff'); R(354,222,3,10,'#ffffff');
+  var i=0;
+  EMP.forEach(function(e){
+    if(e.boss)return; var b=BEDS[e.id], a=A[e.id], lk=e.look||{skin:'#d9a077',hair:'#15151d',shirt:'#8c9bc2'};
+    R(b.x,b.y-3,4,30,'#5b3c1b'); R(b.x,b.y,46,24,'#6d4a22'); R(b.x+2,b.y+2,42,20,'#ece7f5');
+    R(b.x+4,b.y+5,12,12,'#ffffff'); R(b.x+4,b.y+5,12,1,'#d8d3e6');
+    if(a.sleep){
+      R(b.x+16,b.y+3,28,18,lk.shirt); R(b.x+16,b.y+3,28,2,'rgba(255,255,255,.35)');
+      R(b.x+6,b.y+7,9,8,lk.skin); R(b.x+6,b.y+6,9,3,lk.hair); R(b.x+8,b.y+11,2,1,'#1c1a26'); R(b.x+11,b.y+11,2,1,'#1c1a26');
+      var k=Math.floor(t*1.5+i)%3; glyph(ctx,'Z',b.x+14+k*3,b.y-8-k*3,'#ffffff',1);
+    } else { R(b.x+16,b.y+3,28,18,'#8c9bc2'); R(b.x+16,b.y+3,28,2,'rgba(255,255,255,.3)'); }
+    i++;
+  });
+}
 /* ---------- state ---------- */
+var DX=256; // pintu kamar istirahat
+var BEDS={}, PREP={}; (function(){var i=0,px=[186,220,254,288,322,356],py=[255,261,255,261,255,261];EMP.forEach(function(e){if(e.boss)return;BEDS[e.id]={x:10+50*i,y:232};PREP[e.id]={x:px[i],y:py[i]};i++;});})();
+function route(a,want){
+  var inB=a.y>218, wB=want.y>218;
+  if(inB!==wB){
+    if(inB&&a.y>229.5&&Math.abs(a.x-DX)>3)return {x:a.x,y:228};
+    if(Math.abs(a.x-DX)>3)return inB?{x:DX,y:224}:{x:DX,y:208};
+    return inB?{x:DX,y:208}:{x:DX,y:224};
+  }
+  if(inB&&Math.abs(a.x-want.x)>3){ if(a.y>229.5)return {x:a.x,y:228}; return {x:want.x,y:228}; }
+  return want;
+}
 var A={}; // animasi per karyawan
-EMP.forEach(function(e){var d=e.desk; A[e.id]={x:d.x+9,y:d.y+8,seated:true,walk:false,phase:'work',timer:4+Math.random()*6,target:null,wait:0};});
+EMP.forEach(function(e){var d=e.desk; A[e.id]={x:d.x+9,y:d.y+8,seated:true,walk:false,phase:'work',timer:4+Math.random()*6,target:null,wait:0,sleep:false,away:false};
+  if(!e.boss&&asleep()){var b=BEDS[e.id];A[e.id].x=b.x+22;A[e.id].y=b.y+14;A[e.id].seated=false;A[e.id].sleep=true;}
+  else if(!e.boss&&prepTime()){A[e.id].x=PREP[e.id].x;A[e.id].y=PREP[e.id].y;A[e.id].seated=false;}});
 function seatOf(e){return {x:e.desk.x+(e.boss?20:9),y:e.desk.y+8};}
 var LASTT=0;
 function step(dt){
   EMP.forEach(function(e){
     var a=A[e.id], st=stateOf(e), want;
     var seat=seatOf(e);
-    if(st==='manual'&&LOUNGE[e.id]){want={x:LOUNGE[e.id].x,y:LOUNGE[e.id].y,seat:false};a.phase='work';}
+    a.away=!!e.boss&&!working();
+    if(!e.boss&&asleep()){var bd=BEDS[e.id];want={x:bd.x+22,y:bd.y+14,seat:false,bed:true};a.phase='work';}
+    else if(!e.boss&&prepTime()){want={x:PREP[e.id].x,y:PREP[e.id].y,seat:false};a.phase='work';}
+    else if(st==='manual'&&LOUNGE[e.id]){want={x:LOUNGE[e.id].x,y:LOUNGE[e.id].y,seat:false};a.phase='work';}
     else if(st==='ok'&&e.trip&&!reduce){
       a.timer-=dt;
       if(a.phase==='work'&&a.timer<=0){a.phase='trip';a.timer=4;a.tripPt=e.trip[Math.floor(Math.random()*e.trip.length)];}
       else if(a.phase==='trip'&&a.timer<=0&&a.arrived){a.phase='work';a.timer=7+Math.random()*8;}
       want=a.phase==='trip'?{x:a.tripPt.x,y:a.tripPt.y,seat:false}:{x:seat.x,y:seat.y,seat:true};
     } else {want={x:seat.x,y:seat.y,seat:true};a.phase='work';}
-    var dx=want.x-a.x, dy=want.y-a.y, dist=Math.hypot(dx,dy);
+    var tg=route(a,want), fin=(tg===want);
+    var dx=tg.x-a.x, dy=tg.y-a.y, dist=Math.hypot(dx,dy);
     a.arrived=false;
-    if(reduce){a.x=want.x;a.y=want.y;a.seated=want.seat;a.walk=false;a.arrived=true;return;}
+    if(reduce){a.x=want.x;a.y=want.y;a.seated=want.seat;a.walk=false;a.arrived=true;a.sleep=!!want.bed;return;}
     if(dist>1.2){var sp=34*dt;if(sp>dist)sp=dist;a.x+=dx/dist*sp;a.y+=dy/dist*sp;a.walk=true;a.seated=false;}
-    else{a.x=want.x;a.y=want.y;a.walk=false;a.arrived=true;a.seated=want.seat;}
+    else if(fin){a.x=want.x;a.y=want.y;a.walk=false;a.arrived=true;a.seated=want.seat;}
+    else{a.x=tg.x;a.y=tg.y;a.walk=true;a.seated=false;}
+    a.sleep=!!(want.bed&&a.arrived);
   });
 }
 var DESKS=EMP.map(function(e){return {e:e,d:desk(e)};});
 function render(t){
   var night=isNight();
-  drawBackground(t); drawProps(t);
+  drawBackground(t); drawProps(t); drawBedroom(t);
   var items=[];
   EMP.forEach(function(e){
     var a=A[e.id], st=stateOf(e);
     items.push({sy:desk(e).sy,fn:function(){desk(e).draw(t,st);}, pre:function(){chair(e);}, kind:'desk'});
+    if((e.boss&&a.away)||a.sleep)return;
     items.push({sy:a.seated?e.desk.y+8:a.y,fn:function(){
       var jit=(st==='gagal'&&a.seated)?(Math.floor(t*10)%2?1:-1):0;
-      var typing=a.seated&&(st==='ok'||st==='gagal');
+      var typing=a.seated&&(st==='ok'||st==='gagal')&&working();
       var mood=st==='gagal'?'bad':(st==='ok'?'ok':null);
-      drawChar(ctx,a.x+jit,a.y,e.look||{skin:'#d9a077',hair:'#15151d',shirt:'#f4f4f8',pants:'#2b2a3a',acc:'x'},{t:t+e.id.length,seated:a.seated,walk:a.walk,typing:typing,carry:(!a.seated&&!a.walk&&st==='ok')||(a.walk&&st==='ok'&&a.phase==='trip'),mood:mood,boss:e.boss});
+      drawChar(ctx,a.x+jit,a.y,e.look||{skin:'#d9a077',hair:'#15151d',shirt:'#f4f4f8',pants:'#2b2a3a',acc:'x'},{t:t+e.id.length,seated:a.seated,walk:a.walk,typing:typing,carry:working()&&((!a.seated&&!a.walk&&st==='ok')||(a.walk&&st==='ok'&&a.phase==='trip')),mood:mood,boss:e.boss});
       if(st==='manual'&&!a.seated&&!a.walk&&LOUNGE[e.id]){R(a.x+7,a.y-10,4,4,'#fff');R(a.x+11,a.y-9,1,2,'#fff');R(a.x+8,a.y-12-(Math.floor(t*2)%2),1,2,'rgba(255,255,255,.7)');}
     },kind:'char'});
   });
@@ -330,19 +381,21 @@ function render(t){
   // ikon status di atas kepala
   EMP.forEach(function(e){
     var a=A[e.id], st=stateOf(e), bx=Math.round(a.x-7), by=Math.round(a.y-(a.seated?30:36)-(Math.floor(t*2)%2));
+    if(!working()||(e.boss&&a.away))return;
     if(e.boss&&PENDING>0){bubble(ctx,bx,by,14,12,Math.floor(t*2)%2?'#ffd166':'#ffe9a8');glyph(ctx,'!',bx+4,by+2,'#5a3a00',1);}
     else if(st==='gagal'){bubble(ctx,bx,by,14,12,Math.floor(t*3)%2?'#ff6b61':'#ffb3ad');glyph(ctx,'!',bx+4,by+2,'#7a1410',1);}
     else if(st==='belum'||st==='telat'){bubble(ctx,bx,by,14,12,'#fff7c2');glyph(ctx,'?',bx+4,by+2,'#3a3a55',1);}
     else if(st==='manual'&&!a.walk){var k=Math.floor(t*1.5)%3;for(var z=0;z<=k;z++){glyph(ctx,'Z',bx+3+z*3,by+2-z*3,'#ffffff',1);}}
   });
-  if(night){R(0,0,384,216,'rgba(18,24,64,.30)');}
+  if(night){R(0,0,384,270,'rgba(18,24,64,.30)');}
+  if(asleep()){R(0,0,384,214,'rgba(10,12,40,.28)');R(0,214,384,56,'rgba(10,12,40,.30)');}
   updateTags();
 }
 /* label nama mengikuti karyawan */
 var scene=document.getElementById('scene'), TAGS={};
 EMP.forEach(function(e){var t=el('div',{class:'tag',text:e.boss?'Raka (Pemilik)':e.nama});scene.appendChild(t);TAGS[e.id]=t;});
-[['Pimpinan',8,70],['Bidang Lowongan',132,70],['Bidang Promosi',260,70],['Operasional',8,122],['Pantry',260,122]].forEach(function(z){var n=el('div',{class:'zone',text:z[0]});n.style.left=(z[1]/384*100)+'%';n.style.top=(z[2]/216*100)+'%';n.style.transform='translate(4px,4px)';scene.appendChild(n);});
-function updateTags(){EMP.forEach(function(e){var a=A[e.id],t=TAGS[e.id];if(e.boss){var tt='Raka (Pemilik)'+(PENDING>0?' \u00b7 '+PENDING+' menunggu':'');if(t.textContent!==tt)t.textContent=tt;}t.style.left=(a.x/384*100)+'%';t.style.top=((a.y+3)/216*100)+'%';});}
+[['Pimpinan',8,70],['Bidang Lowongan',132,70],['Bidang Promosi',260,70],['Operasional',8,122],['Pantry',260,122],['Kamar Istirahat',8,216]].forEach(function(z){var n=el('div',{class:'zone',text:z[0]});n.style.left=(z[1]/384*100)+'%';n.style.top=(z[2]/270*100)+'%';n.style.transform='translate(4px,4px)';scene.appendChild(n);});
+function updateTags(){EMP.forEach(function(e){var a=A[e.id],t=TAGS[e.id];if(e.boss){var tt='Raka (Pemilik)'+(PENDING>0?' \u00b7 '+PENDING+' menunggu':'');if(t.textContent!==tt)t.textContent=tt;}t.style.left=(a.x/384*100)+'%';t.style.top=((a.y+3)/270*100)+'%';t.style.display=(e.boss&&a.away)?'none':'';});}
 
 /* ---------- bagan dan kartu ---------- */
 function mini(look,boss){var c=el('canvas',{width:16,height:26});c.style.width='48px';c.style.height='78px';var x=c.getContext('2d');x.imageSmoothingEnabled=false;drawChar(x,8,25,look||{skin:'#d9a077',hair:'#15151d',shirt:'#f4f4f8',pants:'#2b2a3a',acc:'x'},{t:0,seated:false,walk:false,mood:'ok',boss:boss});return c;}
@@ -376,6 +429,7 @@ function buildCards(){
       meta.push(el('div',{},['Pemeriksaan ',el('b',{text:d.detail.tanggal})]));
       d.detail.daftar.forEach(function(x){meta.push(el('div',{},[x.nama+': ',el('b',{text:VL[x.v]||x.v})]));});
     }
+    if(e.kind==='sen-kam')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextMonThu()})]));
     if(e.kind==='senin')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextMonday()})]));
     if(e.kind==='dua-pekan')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextTurn()})]));
     box.appendChild(el('article',{class:'card'},[
@@ -401,7 +455,7 @@ function setBanner(){
   tx.textContent='';
   if(demo){dot.className='dot demo';tx.appendChild(el('span',{},[el('b',{text:'Data contoh. '}),'Halaman ini belum tersambung ke status asli, jadi yang tampil hanya peragaan. Klik label status pada kartu untuk melihat tiap animasi.']));}
   else{dot.className='dot live';tx.appendChild(el('span',{},[el('b',{text:'Data langsung. '}),'Status diperbarui setiap karyawan selesai bekerja. Pembaruan terakhir ',el('b',{text:rel(data.updated)}),'.']));}
-  document.getElementById('note').textContent=demo?'Cara menyambungkan ke status asli: letakkan halaman ini di repo peta-kerja-status (GitHub Pages) bersama berkas status.json yang diisi otomatis oleh para karyawan.':'Sumber: berkas status.json yang ditulis otomatis oleh tiap karyawan setelah menjalankan tugasnya. Isinya hanya hasil, waktu, dan hitungan. Tidak ada kunci atau data pribadi.';
+  document.getElementById('note').textContent=demo?'Cara menyambungkan ke status asli: letakkan halaman ini di repo peta-kerja-status (GitHub Pages) bersama berkas status.json yang diisi otomatis oleh para karyawan.':'Sumber: berkas status.json yang ditulis otomatis oleh tiap karyawan setelah menjalankan tugasnya. Isinya hanya hasil, waktu, dan hitungan. Tidak ada kunci atau data pribadi. Untuk melihat suasana kamar, tambahkan ?jam=23 (tidur) atau ?jam=6.5 (siap-siap) di akhir alamat halaman.';
 }
 
 /* ---------- menunggu persetujuan ---------- */
