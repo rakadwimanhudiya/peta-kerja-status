@@ -177,7 +177,8 @@ function rel(iso){if(!iso)return 'belum pernah';var s=(Date.now()-new Date(iso).
 var fmt = new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
 function nextTurn(){var d=Math.floor((Date.now()-ANCHOR)/86400000);var k=Math.max(0,Math.ceil(d/14));var t=ANCHOR+k*14*86400000; if(t+4*3600e3<Date.now())t+=14*86400000; return fmt.format(new Date(t));}
 function nextMonday(){var w=new Date(Date.now()+7*3600e3);var dow=w.getUTCDay();var add=(8-dow)%7; if(dow===1&&w.getUTCHours()<10)add=0; if(dow===1&&add===1)add=7; var t=new Date(Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate()+add,0,0,0)-7*3600e3+12*3600e3); return fmt.format(t);}
-function nextMonThu(){var now=Date.now();for(var i=0;i<8;i++){var w=new Date(now+7*3600e3+i*86400000);var d=w.getUTCDay();if(d!==1&&d!==4)continue;var t=Date.UTC(w.getUTCFullYear(),w.getUTCMonth(),w.getUTCDate(),3,0,0);if(t>now)return fmt.format(new Date(t));}return '';}
+function wibDay(ms){return new Date(ms+7*3600e3).toISOString().slice(0,10);}
+function nextMonThu(d){var now=Date.now();var kerja=!!(d&&d.terakhir&&wibDay(new Date(d.terakhir).getTime())===wibDay(now));for(var i=0;i<9;i++){var w=new Date(now+7*3600e3+i*86400000);var dw=w.getUTCDay();if(dw!==1&&dw!==4)continue;var y=w.getUTCFullYear(),m=w.getUTCMonth(),dd=w.getUTCDate();if(i===0&&(kerja||Date.UTC(y,m,dd,9,0,0)<=now))continue;var s=fmt.format(new Date(Date.UTC(y,m,dd,3,0,0)));if(i===0&&w.getUTCHours()>=9)s+=' (hari ini, menunggu jadwal cadangan)';return s;}return '';}
 function stateOf(e){
   if(e.boss)return 'ok';
   var d=data&&data.karyawan&&data.karyawan[e.id]; if(!d)return 'belum';
@@ -429,7 +430,7 @@ function buildCards(){
       meta.push(el('div',{},['Pemeriksaan ',el('b',{text:d.detail.tanggal})]));
       d.detail.daftar.forEach(function(x){meta.push(el('div',{},[x.nama+': ',el('b',{text:VL[x.v]||x.v})]));});
     }
-    if(e.kind==='sen-kam')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextMonThu()})]));
+    if(e.kind==='sen-kam')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextMonThu(d)})]));
     if(e.kind==='senin')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextMonday()})]));
     if(e.kind==='dua-pekan')meta.push(el('div',{},['Giliran berikutnya: ',el('b',{text:nextTurn()})]));
     box.appendChild(el('article',{class:'card'},[
