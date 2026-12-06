@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T10:21:00.523Z",
+  "updated": "2026-12-06T10:51:29.716Z",
   "karyawan": {
     "jaga": {
       "runs_ok": 12,
@@ -11,13 +11,13 @@
       "terakhir_ok": "2026-12-06T08:57:39.285Z"
     },
     "arsip": {
-      "runs_ok": 2,
+      "runs_ok": 3,
       "runs_gagal": 0,
       "runs_manual": 0,
       "total": {},
-      "terakhir": "2026-11-29T10:57:12.767Z",
+      "terakhir": "2026-12-06T10:51:29.716Z",
       "hasil": "ok",
-      "terakhir_ok": "2026-11-29T10:57:12.767Z"
+      "terakhir_ok": "2026-12-06T10:51:29.716Z"
     },
     "lapor": {
       "runs_ok": 4,
@@ -100,7 +100,7 @@
   "menunggu": {
     "lowongan": 0,
     "testimoni": 0,
-    "dicek": "2026-12-06T10:21:00.523Z"
+    "dicek": "2026-12-06T10:51:29.716Z"
   },
   "sb": {
     "url": "https://palmphvbpgbbavngugiq.supabase.co",
