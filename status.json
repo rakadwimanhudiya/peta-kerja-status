@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T18:01:51.424Z",
+  "updated": "2026-12-07T01:38:10.245Z",
   "karyawan": {
     "jaga": {
       "runs_ok": 12,
@@ -54,39 +54,39 @@
       "terakhir_ok": "2026-12-06T10:21:00.523Z"
     },
     "hrd": {
-      "runs_ok": 10,
+      "runs_ok": 11,
       "runs_gagal": 0,
       "runs_manual": 0,
       "total": {
-        "periksa": 24,
+        "periksa": 26,
         "masalah": 6
       },
-      "terakhir": "2026-12-06T18:01:51.424Z",
+      "terakhir": "2026-12-07T01:38:10.245Z",
       "hasil": "ok",
-      "terakhir_ok": "2026-12-06T18:01:51.424Z",
+      "terakhir_ok": "2026-12-07T01:38:10.245Z",
       "detail": {
-        "tanggal": "2026-12-07",
-        "masalah": 3,
+        "tanggal": "2026-12-06",
+        "masalah": 0,
         "daftar": [
           {
             "id": "jaga",
             "nama": "Bang Satria",
-            "v": "terlewat"
+            "v": "sesuai"
           },
           {
             "id": "arsip",
             "nama": "Pustaka",
-            "v": "libur"
+            "v": "sesuai"
           },
           {
             "id": "cakra",
             "nama": "Cakra",
-            "v": "terlewat"
+            "v": "libur"
           },
           {
             "id": "lapor",
             "nama": "Mbak Lapor",
-            "v": "terlewat"
+            "v": "libur"
           },
           {
             "id": "bima",
@@ -100,7 +100,7 @@
   "menunggu": {
     "lowongan": 0,
     "testimoni": 0,
-    "dicek": "2026-12-06T18:01:51.424Z"
+    "dicek": "2026-12-07T01:38:10.245Z"
   },
   "sb": {
     "url": "https://palmphvbpgbbavngugiq.supabase.co",
