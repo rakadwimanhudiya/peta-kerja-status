@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T00:33:02.229Z",
+  "updated": "2026-12-11T02:46:45.353Z",
   "karyawan": {
     "jaga": {
       "runs_ok": 17,
@@ -54,18 +54,18 @@
       "terakhir_ok": "2026-12-10T16:50:49.844Z"
     },
     "hrd": {
-      "runs_ok": 14,
+      "runs_ok": 15,
       "runs_gagal": 0,
       "runs_manual": 0,
       "total": {
-        "periksa": 31,
+        "periksa": 34,
         "masalah": 6
       },
-      "terakhir": "2026-12-10T00:14:01.893Z",
+      "terakhir": "2026-12-11T02:46:45.353Z",
       "hasil": "ok",
-      "terakhir_ok": "2026-12-10T00:14:01.893Z",
+      "terakhir_ok": "2026-12-11T02:46:45.353Z",
       "detail": {
-        "tanggal": "2026-12-09",
+        "tanggal": "2026-12-10",
         "masalah": 0,
         "daftar": [
           {
@@ -81,12 +81,12 @@
           {
             "id": "cakra",
             "nama": "Cakra",
-            "v": "libur"
+            "v": "sesuai"
           },
           {
             "id": "lapor",
             "nama": "Mbak Lapor",
-            "v": "libur"
+            "v": "sesuai"
           },
           {
             "id": "bima",
@@ -114,9 +114,9 @@
     }
   },
   "menunggu": {
-    "lowongan": 3,
+    "lowongan": 0,
     "testimoni": 0,
-    "dicek": "2026-12-11T00:33:02.229Z"
+    "dicek": "2026-12-11T02:46:45.353Z"
   },
   "sb": {
     "url": "https://palmphvbpgbbavngugiq.supabase.co",
