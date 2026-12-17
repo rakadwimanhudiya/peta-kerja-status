@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T07:40:49.300Z",
+  "updated": "2026-12-17T15:54:36.953Z",
   "karyawan": {
     "jaga": {
       "runs_ok": 23,
@@ -54,18 +54,18 @@
       "terakhir_ok": "2026-12-15T21:39:06.920Z"
     },
     "hrd": {
-      "runs_ok": 21,
+      "runs_ok": 22,
       "runs_gagal": 0,
       "runs_manual": 0,
       "total": {
-        "periksa": 44,
+        "periksa": 47,
         "masalah": 6
       },
-      "terakhir": "2026-12-16T19:32:09.393Z",
+      "terakhir": "2026-12-17T15:54:36.953Z",
       "hasil": "ok",
-      "terakhir_ok": "2026-12-16T19:32:09.393Z",
+      "terakhir_ok": "2026-12-17T15:54:36.953Z",
       "detail": {
-        "tanggal": "2026-12-16",
+        "tanggal": "2026-12-17",
         "masalah": 0,
         "daftar": [
           {
@@ -81,12 +81,12 @@
           {
             "id": "cakra",
             "nama": "Cakra",
-            "v": "libur"
+            "v": "sesuai"
           },
           {
             "id": "lapor",
             "nama": "Mbak Lapor",
-            "v": "libur"
+            "v": "sesuai"
           },
           {
             "id": "bima",
@@ -96,7 +96,7 @@
           {
             "id": "laras",
             "nama": "Laras",
-            "v": "sesuai"
+            "v": "libur"
           }
         ]
       }
@@ -116,7 +116,7 @@
   "menunggu": {
     "lowongan": 3,
     "testimoni": 0,
-    "dicek": "2026-12-17T07:40:49.300Z"
+    "dicek": "2026-12-17T15:54:36.953Z"
   },
   "sb": {
     "url": "https://palmphvbpgbbavngugiq.supabase.co",
